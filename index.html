@@ -120,6 +120,7 @@
       <div class="row">
         <input id="dep" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Quanto você guardou? (R$)">
         <button id="depBtn">Guardar</button>
+        <button class="ghost" id="cfix" type="button">Corrigir saldo</button>
       </div>
       <p class="xpt" style="margin:8px 0 0">Ganhe 1 XP a cada R$ 10 guardados (mínimo 5 XP).</p>
     </div>
@@ -188,6 +189,21 @@
     <div class="card"><ul id="log"></ul></div>
   </section>
 </main>
+<dialog id="dlg" aria-labelledby="dt">
+  <form id="f-edit">
+    <h2 class="px" id="dt">Editar</h2>
+    <div id="et-w"><label for="et">Tipo</label><select id="et"><option value="out">Saída</option><option value="in">Entrada</option></select></div>
+    <div id="ed-w"><label for="ed">Descrição</label><input id="ed" maxlength="80"></div>
+    <label for="ev">Valor (R$)</label><input id="ev" type="number" min="0" step="0.01" inputmode="decimal">
+    <div id="ec-w"><label for="ec">Categoria</label><select id="ec"></select></div>
+    <div id="edt-w"><label for="edt" id="edl">Data</label><input id="edt" type="date"></div>
+    <div class="row" style="margin-top:16px">
+      <button>Salvar</button>
+      <button type="button" class="ghost" id="ecancel">Cancelar</button>
+      <button type="button" class="danger" id="edel" style="margin-left:auto">Excluir</button>
+    </div>
+  </form>
+</dialog>
 <div id="toast" role="status"></div>
 <script src="vendor/supabase.js"></script>
 <script src="vendor/pdf.min.js"></script>
