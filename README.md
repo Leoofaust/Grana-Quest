@@ -22,3 +22,9 @@ Sirva a pasta por HTTP, por exemplo `npx serve .` ou a extensão Live Server do 
 
 ## Segurança e arquivos
 Veja `SECURITY.md`. As bibliotecas (supabase-js 2.45.4 e pdf.js 3.11.174) ficam em `vendor/`. Use `config.example.js` como modelo se for criar outro projeto.
+
+## Edição
+Contas, lançamentos e o saldo do cofre podem ser editados (botão Editar, e Corrigir saldo no cofre). Dentro da janela de edição também é possível excluir o item. As alterações são salvas no Supabase como as demais.
+
+## Mentor (chat)
+Botão de chat na lateral direita. A análise é feita no próprio navegador, sem custo, sem chave de API e sem enviar dados a terceiros. Ele analisa o mês, sugere quanto guardar (regra 50/30/20 e reserva de emergência), aponta onde economizar, confere contas pendentes e responde "posso gastar X?". A lógica está no bloco "Mentor" do `app.js`.

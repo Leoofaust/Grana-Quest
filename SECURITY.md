@@ -20,3 +20,6 @@
 
 ## Se mudar o domínio ou o projeto
 Atualize a `connect-src` da Content-Security-Policy no `index.html` com a nova URL do Supabase.
+
+## Mentor
+A análise roda localmente no navegador: nenhum dado financeiro é enviado para fora para gerar as respostas.
