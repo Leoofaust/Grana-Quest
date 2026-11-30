@@ -188,6 +188,21 @@
     <h2 class="px">Diário de aventura</h2>
     <div class="card"><ul id="log"></ul></div>
   </section>
+<button id="chatBtn" class="chatbtn" aria-label="Abrir chat com o Mentor" aria-expanded="false" type="button">
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+  </button>
+  <aside id="chat" class="chat" hidden aria-label="Mentor">
+    <header><b class="px">Mentor</b><button class="ghost" id="cclr" type="button">Limpar</button><button class="ghost" id="cx" type="button" aria-label="Fechar chat">✕</button></header>
+    <div id="cmsgs" class="cmsgs" aria-live="polite"></div>
+    <div class="chips" id="chips">
+      <button class="ghost" type="button" data-q="Analise o meu mês e diga o que posso melhorar.">Analisar meu mês</button>
+      <button class="ghost" type="button" data-q="Quanto eu devo guardar por mês, com base nos meus números?">Quanto guardar?</button>
+      <button class="ghost" type="button" data-q="Onde posso economizar?">Onde economizar?</button>
+      <button class="ghost" type="button" data-q="Quais contas tenho pendentes?">Minhas contas</button>
+    </div>
+    <div class="row cin"><input id="cin" placeholder="Pergunte sobre suas finanças" maxlength="500" autocomplete="off"><button id="csend" type="button">Enviar</button></div>
+    <p class="xpt">A análise é calculada no seu navegador, sem custo e sem enviar seus dados. É uma orientação geral, não consultoria financeira.</p>
+  </aside>
 </main>
 <dialog id="dlg" aria-labelledby="dt">
   <form id="f-edit">
