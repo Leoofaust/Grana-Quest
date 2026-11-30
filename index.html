@@ -79,6 +79,11 @@
 </div>
 <main id="app" hidden>
   <div class="topbar"><span id="who"></span><span class="xpt" id="sync"></span><button class="ghost" id="out">Sair</button></div>
+  <nav class="tabs" role="tablist" aria-label="Seções">
+    <button id="tab-a" role="tab" aria-selected="true" aria-controls="pan-a" type="button">Aventura</button>
+    <button id="tab-g" role="tab" aria-selected="false" aria-controls="pan-g" type="button">Gráficos</button>
+  </nav>
+  <div id="pan-a" role="tabpanel" aria-labelledby="tab-a">
   <div class="hero">
     <div class="who">
       <svg id="knight" viewBox="0 -2 16 17" shape-rendering="crispEdges" role="img" aria-label="Seu herói, um cavaleiro com espada e escudo">
@@ -163,7 +168,8 @@
     <h2 class="px">Importar extrato</h2>
     <div class="card">
       <p class="xpt" style="margin:0 0 8px">Envie o extrato em CSV, OFX ou PDF com texto. A leitura acontece no seu navegador e você confere tudo antes de importar.</p>
-      <input id="file" type="file" accept=".csv,.ofx,.pdf,.txt" aria-label="Arquivo do extrato">
+      <input id="file" class="sr" type="file" accept=".csv,.ofx,.pdf,.txt" aria-label="Arquivo do extrato">
+      <div class="fpick"><label class="fbtn" for="file">Escolher arquivo</label><span class="xpt" id="fname">CSV, OFX ou PDF</span></div>
       <label class="xpt" style="display:block;margin-top:8px"><input id="inv" type="checkbox" style="flex:none;width:18px;height:18px;padding:0;vertical-align:middle"> Valores positivos são gastos (fatura de cartão)</label>
       <div id="imp"></div>
     </div>
@@ -188,7 +194,12 @@
     <h2 class="px">Diário de aventura</h2>
     <div class="card"><ul id="log"></ul></div>
   </section>
-<button id="chatBtn" class="chatbtn" aria-label="Abrir chat com o Mentor" aria-expanded="false" type="button">
+</div>
+  <div id="pan-g" role="tabpanel" aria-labelledby="tab-g" hidden>
+    <div class="row"><input id="gm" type="month" aria-label="Mês dos gráficos"></div>
+    <div class="gcard" id="g1"></div><div class="gcard" id="g2"></div><div class="gcard" id="g3"></div><div class="gcard" id="g4"></div>
+  </div>
+  <button id="chatBtn" class="chatbtn" aria-label="Abrir chat com o Mentor" aria-expanded="false" type="button">
     <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
   </button>
   <aside id="chat" class="chat" hidden aria-label="Mentor">
