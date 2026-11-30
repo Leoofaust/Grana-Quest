@@ -104,3 +104,10 @@ li:last-child{border:0}
 @keyframes spark{0%,61%{opacity:0}62%,66%{opacity:1}67%,71%{opacity:0}72%,76%{opacity:1}77%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.scene *{animation:none!important}}
 .box{background:var(--surface);border:3px solid var(--accent);border-radius:6px;box-shadow:6px 6px 0 var(--accent);padding:24px}
+
+dialog{border:3px solid var(--accent);border-radius:6px;background:var(--surface);color:var(--ink);padding:20px;width:min(420px,92vw);box-shadow:6px 6px 0 var(--accent)}
+dialog::backdrop{background:rgba(10,8,30,.6)}
+dialog label{display:block;font-weight:800;margin:12px 0 4px}
+dialog input,dialog select{width:100%}
+.danger{background:#c53a31;color:#fff}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
