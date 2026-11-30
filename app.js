@@ -84,7 +84,7 @@ function render(){
   $("xpt").textContent=L.cur+" / "+L.need+" XP para o próximo nível ("+S.xp+" XP no total)";
   $("bills").innerHTML=S.bills.length?S.bills.map(b=>
     `<li><span class="${b.paid?"paid":""}">${esc(b.n)} ${brl(b.v)}<br><span class="xpt">vence ${dm(b.d||today())}</span></span>`+
-    (b.paid?`<span class="xp">pago</span>`:`<button data-pay="${b.id}">Derrotar +30 XP</button>`)+`</li>`).join(""):
+    `<span class="acts"><button class="ghost" data-edit="${b.id}" aria-label="Editar conta">Editar</button>`+(b.paid?`<span class="xp">pago</span>`:`<button data-pay="${b.id}">Derrotar +30 XP</button>`)+`</span></li>`).join(""):
     `<li class="empty">Nenhuma conta ainda. Adicione a primeira missão.</li>`;
   $("ach").innerHTML=ACH.map(a=>`<div class="${a[2](S)?"on":""}"><b>${a[2](S)?"★ ":""}${a[0]}</b><br>${a[1]}</div>`).join("");
   $("log").innerHTML=S.log.length?S.log.map(x=>`<li><span>${esc(x.t)} <span class="xpt">${x.d}</span></span><span class="xp">+${x.xp} XP</span></li>`).join(""):
@@ -109,12 +109,12 @@ function renderTx(){const mk=$("mo").value||today().slice(0,7);
   const P=S.bills.filter(b=>!b.paid&&(b.d||today()).slice(0,7)===mk).reduce((s,b)=>s+b.v,0);
   $("sum").innerHTML=`<div>Entradas<b class="in">${brl(I)}</b></div><div>Saídas pagas<b class="out">${brl(O)}</b></div><div>Contas a pagar<b class="out">${brl(P)}</b></div><div>Saldo previsto<b>${brl(I-O-P)}</b></div>`;
   $("cats").innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="cr"><span>${ICON[c]||""} ${esc(c)}</span><span class="bw"><i style="width:${Math.round(v/O*100)}%"></i></span><span>${brl(v)}</span></div>`).join("");
-  $("tx").innerHTML=T.length?T.map(x=>`<li><span>${ICON[x.c]||""} ${esc(x.n)}<br><span class="xpt">${esc(x.c)}, ${x.d.slice(8)}/${x.d.slice(5,7)}</span></span><span><b class="${x.t}">${x.t==="in"?"+":"−"}${brl(x.v)}</b> <button class="ghost" data-del="${x.id}" aria-label="Remover">✕</button></span></li>`).join(""):`<li class="empty">Nenhuma movimentação neste mês.</li>`}
+  $("tx").innerHTML=T.length?T.map(x=>`<li><span>${ICON[x.c]||""} ${esc(x.n)}<br><span class="xpt">${esc(x.c)}, ${x.d.slice(8)}/${x.d.slice(5,7)}</span></span><span><b class="${x.t}">${x.t==="in"?"+":"−"}${brl(x.v)}</b> <button class="ghost" data-edit="${x.id}" aria-label="Editar lançamento">Editar</button> <button class="ghost" data-del="${x.id}" aria-label="Remover">✕</button></span></li>`).join(""):`<li class="empty">Nenhuma movimentação neste mês.</li>`}
 document.querySelectorAll(".tg").forEach(b=>b.onclick=()=>{type=b.dataset.t;document.querySelectorAll(".tg").forEach(x=>x.classList.toggle("on",x===b));fillSel()});
 $("sn").oninput=()=>{if(!manual)$("sc").value=detect(type,$("sn").value)};
 $("sc").onchange=()=>{manual=true};
 $("sd").value=today();$("mo").value=today().slice(0,7);$("mo").onchange=render;
-$("tx").onclick=e=>{const id=e.target.dataset.del;if(!id)return;S.tx=S.tx.filter(x=>x.id!=id);save();render();
+$("tx").onclick=e=>{if(e.target.dataset.edit)return openEdit("tx",e.target.dataset.edit);const id=e.target.dataset.del;if(!id)return;S.tx=S.tx.filter(x=>x.id!=id);save();render();
   sb.from("transactions").delete().eq("user_id",uid).eq("id",id).then(r=>{if(r.error)toast("Não consegui remover na nuvem.")})};
 $("sAdd").onclick=()=>{const n=$("sn").value.trim(),v=parseFloat($("sv").value);
   if(!n||!(v>0))return toast("Informe a descrição e o valor");
@@ -166,11 +166,39 @@ $("imp").onclick=e=>{if(e.target.id==="impNo"){pend=[];$("file").value="";showIm
   if(e.target.id==="impOk"){const sel=pend.filter(x=>x.on);if(!sel.length)return toast("Selecione ao menos um lançamento");let id=Date.now();
     sel.forEach(x=>{S.tx.push({id:id++,t:x.t,n:x.n,v:x.v,c:x.c,d:x.d});if(x.bill){S.bills.push({id:id++,n:x.n,v:x.v,d:x.d,paid:true});S.paidCount++}});
     $("mo").value=sel.map(x=>x.d).sort().pop().slice(0,7);pend=[];$("file").value="";showImp();gain(Math.min(60,sel.length*2),"Importou "+sel.length+" lançamentos do extrato")}};
-$("bills").onclick=e=>{const id=e.target.dataset.pay;if(!id)return;
+$("bills").onclick=e=>{if(e.target.dataset.edit)return openEdit("bill",e.target.dataset.edit);const id=e.target.dataset.pay;if(!id)return;
   const b=S.bills.find(x=>x.id==id);if(!b||b.paid||fighting.has(b.id))return;
   fighting.add(b.id);const k=$("knight");k.classList.remove("hit");void k.getBoundingClientRect();k.classList.add("hit");
   const m=document.querySelector('[data-m="'+id+'"]');if(m)setTimeout(()=>m.classList.add("dead"),250);
   setTimeout(()=>{fighting.delete(b.id);b.paid=true;S.paidCount++;S.tx.push({id:Date.now()+1,t:"out",n:b.n,v:b.v,c:detect("out",b.n),d:today()});gain(30,"Derrotou "+b.n+" ("+brl(b.v)+")")},650)};
+// ===== Edição de contas, lançamentos e cofre =====
+let edit=null;
+function catOpts(t,sel){$("ec").innerHTML=Object.keys(CATS[t]).concat("Outros").map(c=>`<option value="${c}">${ICON[c]} ${c}</option>`).join("");$("ec").value=sel}
+function openEdit(kind,id){let o;
+  if(kind==="cofre")o={id:0,n:"",v:S.saved};else{o=(kind==="bill"?S.bills:S.tx).find(x=>x.id==id);if(!o)return}
+  edit={kind,id:o.id};
+  $("dt").textContent=kind==="bill"?"Editar conta":kind==="tx"?"Editar lançamento":"Corrigir saldo do cofre";
+  $("ev").value=o.v;$("ed").value=o.n;$("edt").value=o.d||today();
+  $("edl").textContent=kind==="bill"?"Vencimento":"Data";
+  $("et-w").hidden=$("ec-w").hidden=kind!=="tx";
+  $("ed-w").hidden=$("edt-w").hidden=$("edel").hidden=kind==="cofre";
+  if(kind==="tx"){$("et").value=o.t;catOpts(o.t,o.c)}
+  $("dlg").showModal()}
+$("et").onchange=()=>catOpts($("et").value,detect($("et").value,$("ed").value));
+$("ecancel").onclick=()=>$("dlg").close();
+$("cfix").onclick=()=>openEdit("cofre");
+$("f-edit").onsubmit=e=>{e.preventDefault();const v=parseFloat($("ev").value);
+  if(!(v>=0))return toast("Informe um valor válido");
+  if(edit.kind==="cofre"){S.saved=v}
+  else{const n=$("ed").value.trim(),d=$("edt").value;if(!n||!d)return toast("Preencha todos os campos");
+    if(edit.kind==="bill"){const b=S.bills.find(x=>x.id==edit.id);b.n=n;b.v=v;b.d=d}
+    else{if(!(v>0))return toast("O valor precisa ser maior que zero");const x=S.tx.find(y=>y.id==edit.id);x.n=n;x.v=v;x.d=d;x.t=$("et").value;x.c=$("ec").value;$("mo").value=d.slice(0,7)}}
+  $("dlg").close();save();render();toast("Alterações salvas")};
+$("edel").onclick=()=>{if(!confirm("Excluir este item? Isso não pode ser desfeito."))return;
+  const bill=edit.kind==="bill";
+  if(bill)S.bills=S.bills.filter(x=>x.id!=edit.id);else S.tx=S.tx.filter(x=>x.id!=edit.id);
+  sb.from(bill?"bills":"transactions").delete().eq("user_id",uid).eq("id",edit.id).then(r=>{if(r.error)toast("Não consegui excluir na nuvem.")});
+  $("dlg").close();save();render()};
 // ===== Início =====
 
 if(!sb){authMsg("Configure a chave anon do Supabase no arquivo config.js e recarregue a página.")}
