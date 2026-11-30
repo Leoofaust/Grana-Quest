@@ -33,6 +33,7 @@ function view(v){["login","signup","reset","newpass"].forEach(x=>$("f-"+x).hidde
 function showAuth(){$("app").hidden=true;$("auth").hidden=false}
 async function enter(u){uid=u.id;
   try{await loadAll(u)}catch(e){console.error(e);uid=null;showAuth();authMsg("Não consegui carregar seus dados. Confira se o schema.sql foi executado no Supabase.");return}
+  chat=[];$("cmsgs").innerHTML="";greeted=false;openChat(false);
   $("auth").hidden=true;$("app").hidden=false;render()}
 const back=location.protocol.startsWith("http")?location.origin+location.pathname:undefined;
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>view(b.dataset.v));
@@ -106,8 +107,8 @@ function renderTx(){const mk=$("mo").value||today().slice(0,7);
   const T=S.tx.filter(x=>x.d.slice(0,7)===mk).sort((a,b)=>b.d.localeCompare(a.d)||b.id-a.id);
   const tot=t=>T.filter(x=>x.t===t).reduce((s,x)=>s+x.v,0),I=tot("in"),O=tot("out"),by={};
   T.filter(x=>x.t==="out").forEach(x=>by[x.c]=(by[x.c]||0)+x.v);
-  const P=S.bills.filter(b=>!b.paid&&(b.d||today()).slice(0,7)===mk).reduce((s,b)=>s+b.v,0);
-  $("sum").innerHTML=`<div>Entradas<b class="in">${brl(I)}</b></div><div>Saídas pagas<b class="out">${brl(O)}</b></div><div>Contas a pagar<b class="out">${brl(P)}</b></div><div>Saldo previsto<b>${brl(I-O-P)}</b></div>`;
+  const T2=totals();const P=S.bills.filter(b=>!b.paid&&(b.d||today()).slice(0,7)===mk).reduce((s,b)=>s+b.v,0);
+  $("sum").innerHTML=`<div>Entradas<b class="in">${brl(I)}</b></div><div>Saídas pagas<b class="out">${brl(O)}</b></div><div>Contas a pagar<b class="out">${brl(P)}</b></div><div>Saldo previsto do mês<b>${brl(I-O-P)}</b></div><div>Guardado no cofre<b>${brl(S.saved)}</b></div><div class="hl">Saldo atual<b class="${T2.atual<0?"out":"in"}">${brl(T2.atual)}</b><small>todos os meses, já descontando o cofre</small></div>`;
   $("cats").innerHTML=Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="cr"><span>${ICON[c]||""} ${esc(c)}</span><span class="bw"><i style="width:${Math.round(v/O*100)}%"></i></span><span>${brl(v)}</span></div>`).join("");
   $("tx").innerHTML=T.length?T.map(x=>`<li><span>${ICON[x.c]||""} ${esc(x.n)}<br><span class="xpt">${esc(x.c)}, ${x.d.slice(8)}/${x.d.slice(5,7)}</span></span><span><b class="${x.t}">${x.t==="in"?"+":"−"}${brl(x.v)}</b> <button class="ghost" data-edit="${x.id}" aria-label="Editar lançamento">Editar</button> <button class="ghost" data-del="${x.id}" aria-label="Remover">✕</button></span></li>`).join(""):`<li class="empty">Nenhuma movimentação neste mês.</li>`}
 document.querySelectorAll(".tg").forEach(b=>b.onclick=()=>{type=b.dataset.t;document.querySelectorAll(".tg").forEach(x=>x.classList.toggle("on",x===b));fillSel()});
@@ -171,6 +172,94 @@ $("bills").onclick=e=>{if(e.target.dataset.edit)return openEdit("bill",e.target.
   fighting.add(b.id);const k=$("knight");k.classList.remove("hit");void k.getBoundingClientRect();k.classList.add("hit");
   const m=document.querySelector('[data-m="'+id+'"]');if(m)setTimeout(()=>m.classList.add("dead"),250);
   setTimeout(()=>{fighting.delete(b.id);b.paid=true;S.paidCount++;S.tx.push({id:Date.now()+1,t:"out",n:b.n,v:b.v,c:detect("out",b.n),d:today()});gain(30,"Derrotou "+b.n+" ("+brl(b.v)+")")},650)};
+// ===== Mentor (análise local, sem custo e sem enviar dados) =====
+const r2=n=>Math.round(n*100)/100;
+function totals(){let I=0,O=0;S.tx.forEach(x=>{if(x.t==="in")I+=x.v;else O+=x.v});return{I,O,atual:I-O-S.saved}}
+function snapshot(){const mk=$("mo").value||today().slice(0,7),T=S.tx.filter(x=>x.d.slice(0,7)===mk),by={},mm={};
+  const sum=t=>T.filter(x=>x.t===t).reduce((s,x)=>s+x.v,0);
+  T.filter(x=>x.t==="out").forEach(x=>by[x.c]=r2((by[x.c]||0)+x.v));
+  S.tx.forEach(x=>{const k=x.d.slice(0,7);(mm[k]=mm[k]||{in:0,out:0})[x.t]+=x.v});
+  return{mes:mk,entradas_mes:r2(sum("in")),saidas_mes:r2(sum("out")),gastos_por_categoria:by,saldo_atual:r2(totals().atual),
+    historico_meses:Object.keys(mm).sort().slice(-4).map(k=>({mes:k,entradas:r2(mm[k].in),saidas:r2(mm[k].out)}))}}
+const NEED=["Moradia","Alimentação","Saúde","Transporte","Combustível","Educação"];
+const TIPS={"Alimentação":"Planeje as compras do mercado e reduza pedidos por aplicativo.","Combustível":"Agrupe os trajetos e compare preços entre os postos.","Transporte":"Avalie carona, transporte público ou bilhete mensal.","Lazer":"Defina um teto mensal e prefira programas gratuitos ou baratos.","Compras":"Espere 48 horas antes de compras não essenciais e liste o que realmente precisa.","Outros":"Revise os lançamentos em Outros: gastos sem categoria escondem vazamentos.","Moradia":"Renegocie contratos (internet, planos) e acompanhe luz e água.","Saúde":"Compare preços de remédios e use genéricos quando possível.","Educação":"Veja bolsas, descontos ou alternativas gratuitas antes de renovar cursos."};
+const pct=(a,b)=>b>0?Math.round(a/b*100):0;
+const mesBR=k=>k.slice(5)+"/"+k.slice(0,4);
+const msum=(k,t)=>S.tx.filter(x=>x.d.slice(0,7)===k&&x.t===t).reduce((s,x)=>s+x.v,0);
+function prevKey(k){let y=+k.slice(0,4),m=+k.slice(5)-1;if(!m){m=12;y--}return y+"-"+p2(m)}
+const pendB=()=>S.bills.filter(b=>!b.paid).map(b=>({...b,d:b.d||today()})).sort((a,b)=>a.d.localeCompare(b.d));
+const tops=d=>Object.entries(d.gastos_por_categoria).sort((a,b)=>b[1]-a[1]);
+const pendMes=mk=>pendB().filter(b=>b.d.slice(0,7)===mk).reduce((s,b)=>s+b.v,0);
+function cAnalyze(d){const I=d.entradas_mes,O=d.saidas_mes,P=pendMes(d.mes);
+  if(!I&&!O&&!P)return "Ainda não há lançamentos em "+mesBR(d.mes)+". Registre suas entradas e saídas, ou importe o extrato do banco, e eu faço a análise completa.";
+  const L=["Análise de "+mesBR(d.mes)+":","- Entradas: "+brl(I),"- Saídas pagas: "+brl(O)],cats=tops(d),sobra=I-O-P;
+  if(P)L.push("- Contas a pagar neste mês: "+brl(P));
+  if(I>0)L.push("- Sobra prevista: "+brl(sobra)+" ("+pct(sobra,I)+"% da renda)");
+  if(cats.length)L.push("- Maiores gastos: "+cats.slice(0,3).map(([c,v])=>c+" "+brl(v)+" ("+pct(v,O)+"%)").join(", "));
+  const pm=msum(prevKey(d.mes),"out");if(pm>0&&O>0)L.push("- Comparado ao mês anterior, seus gastos "+(O>pm?"subiram ":"caíram ")+pct(Math.abs(O-pm),pm)+"%.");
+  if(I>0&&O>0){const need=cats.filter(([c])=>NEED.includes(c)).reduce((s,[,v])=>s+v,0);
+    L.push("- Necessidades: "+pct(need,I)+"% da renda (referência: até 50%). Desejos: "+pct(O-need,I)+"% (referência: até 30%).")}
+  const A=[],ov=pendB().filter(b=>b.d<today()),pt=pendB().reduce((s,b)=>s+b.v,0);
+  if(ov.length)A.push("Há "+ov.length+" conta(s) vencida(s) ("+ov.slice(0,3).map(b=>b.n).join(", ")+"). Priorize pagá-las para evitar juros e multa.");
+  if(d.saldo_atual<0)A.push("Seu saldo atual está negativo ("+brl(d.saldo_atual)+"). Revise gastos não essenciais agora.");
+  else if(pt>d.saldo_atual)A.push("Suas contas pendentes ("+brl(pt)+") superam o saldo atual ("+brl(d.saldo_atual)+").");
+  if(A.length)L.push("","Pontos de atenção:",...A.map(a=>"- "+a));
+  L.push("");
+  const nw=cats.find(([c])=>!NEED.includes(c));
+  if(I>0&&sobra>=I*.2)L.push("Ótimo! Você está guardando 20% ou mais da renda. Mantenha o ritmo e confira a meta de reserva de emergência.");
+  else if(I>0&&sobra>0)L.push("Você fecha o mês no azul. Para chegar aos 20% ideais, separe "+brl(I*.2)+" assim que receber, antes de gastar.");
+  else if(I>0)L.push("As saídas e contas superam a renda neste mês. Comece cortando "+(nw?nw[0]:"gastos variáveis")+" e renegocie o que for fixo.");
+  else L.push("Não há entradas neste mês. Registre-as para eu calcular a sua taxa de poupança.");
+  L.push('Pergunte "quanto devo guardar?" para ver a sua meta.');return L.join("\n")}
+function cSave(d){let I=d.entradas_mes;const n=[];
+  if(!I){const h=d.historico_meses.filter(x=>x.entradas>0);if(h.length){I=h.reduce((s,x)=>s+x.entradas,0)/h.length;n.push("Como não há entradas neste mês, usei a média dos meses anteriores ("+brl(I)+").")}}
+  if(!I)return "Para sugerir quanto guardar preciso saber a sua renda. Registre suas entradas (salário, extras) e pergunte de novo.";
+  const O=d.saidas_mes,sobra=I-O-pendMes(d.mes),hs=d.historico_meses.filter(x=>x.saidas>0),avgO=hs.length?hs.reduce((s,x)=>s+x.saidas,0)/hs.length:O;
+  const L=[...n,"Com renda de "+brl(I)+" por mês:","- Mínimo (10%): "+brl(I*.1)+" por mês","- Ideal (20%): "+brl(I*.2)+" por mês"];let r;
+  if(sobra>0){r=Math.min(I*.2,sobra*.8);L.push("","Neste mês sobram "+brl(sobra)+", então uma meta realista é guardar "+brl(r)+".")}
+  else{r=I*.05;L.push("","Neste mês não sobra dinheiro depois dos gastos e contas. Comece com 5% ("+brl(r)+") e reduza gastos variáveis até chegar aos 10%.")}
+  if(avgO>0){const em=avgO*3;L.push("","Reserva de emergência (3 meses de gastos): "+brl(em)+".");
+    if(S.saved>=em)L.push("Você já atingiu essa meta com "+brl(S.saved)+" no cofre. Parabéns!");
+    else L.push("Você tem "+brl(S.saved)+" no cofre"+(r>0?"; guardando "+brl(r)+" por mês, chega lá em cerca de "+Math.ceil((em-S.saved)/r)+" mês(es).":"."))}
+  L.push("","Dica: guarde assim que receber (pague-se primeiro), em vez de guardar só o que sobrar.");return L.join("\n")}
+function cWhere(d){const c=tops(d);if(!c.length)return "Ainda não tenho gastos registrados em "+mesBR(d.mes)+". Registre suas saídas e eu aponto onde dá para economizar.";
+  const L=["Onde dá para economizar em "+mesBR(d.mes)+":"];let tot=0;
+  c.filter(([k])=>k!=="Moradia").slice(0,3).forEach(([k,v])=>{const e=v*.15;tot+=e;L.push("- "+k+" ("+brl(v)+"): cortar 15% economiza "+brl(e)+". "+(TIPS[k]||""))});
+  if(!tot)return "O seu maior gasto é Moradia, que costuma ser fixo. Vale renegociar contratos (internet, planos) e acompanhar luz e água.";
+  L.push("","Somando, você pode liberar cerca de "+brl(tot)+" por mês e mandar para o cofre.");return L.join("\n")}
+function cBills(){const p=pendB();if(!p.length)return "Você não tem contas pendentes. Missão cumprida!";
+  const t=p.reduce((s,b)=>s+b.v,0),at=totals().atual,L=["Contas pendentes ("+p.length+"), total "+brl(t)+":"];
+  p.slice(0,8).forEach(b=>L.push("- "+b.n+": "+brl(b.v)+", vence "+dm(b.d)+(b.d<today()?" (VENCIDA)":"")));
+  L.push("",at>=t?"Seu saldo atual ("+brl(at)+") cobre todas elas.":"Seu saldo atual ("+brl(at)+") não cobre todas. Pague primeiro as vencidas.");return L.join("\n")}
+function cSpend(t){const m=t.match(/\d[\d.]*(?:,\d{1,2})?/),v=m?num(m[0]):null;
+  if(!v)return 'Diga o valor, por exemplo: "posso gastar 200?".';
+  const free=totals().atual-pendB().reduce((s,b)=>s+b.v,0);
+  return free>=v?"Sim. Descontando o cofre e as contas pendentes, você tem "+brl(free)+" livres. Depois de gastar "+brl(v)+" sobrariam "+brl(free-v)+".":"Cuidado: descontando o cofre e as contas pendentes, você tem "+brl(free)+" livres, menos que "+brl(v)+". Se puder, adie esse gasto."}
+function cSaldo(){const t=totals();return "Seu saldo atual é "+brl(t.atual)+".\nÉ o que sobra no banco: entradas ("+brl(t.I)+") menos saídas ("+brl(t.O)+") menos o que está no cofre ("+brl(S.saved)+")."}
+function coachReply(q){const t=nz(q),d=snapshot();
+  if(/posso (gastar|comprar)|dar pra (gastar|comprar)|consigo (gastar|comprar)/.test(t))return cSpend(t);
+  if(/guardar|poupar|poupanca|reserva|emergencia|meta/.test(t))return cSave(d);
+  if(/onde|economiz|cortar|reduz|diminu|gastando demais/.test(t))return cWhere(d);
+  if(/conta|boleto|vencim|atras|pendente/.test(t))return cBills();
+  if(/saldo|quanto tenho|dinheiro no banco/.test(t))return cSaldo();
+  if(/analis|resumo|meu mes|como estou|como foi|situacao|panorama/.test(t))return cAnalyze(d);
+  if(/^(oi|ola|bom dia|boa tarde|boa noite|e ai)\b/.test(t))return "Olá, herói! Posso analisar o seu mês, sugerir quanto guardar, apontar onde economizar e conferir suas contas. O que você quer ver?";
+  return 'Ainda não entendi essa pergunta. Posso ajudar com:\n- Analisar o seu mês\n- Quanto guardar por mês\n- Onde economizar\n- Suas contas pendentes\n- Seu saldo atual\n- "Posso gastar 200?"'}
+// ===== Painel do chat =====
+let chat=[],busy=false,greeted=false;
+function addMsg(cls,t){const d=document.createElement("div");d.className="msg "+cls;d.textContent=t;$("cmsgs").appendChild(d);$("cmsgs").scrollTop=$("cmsgs").scrollHeight;return d}
+function openChat(open){$("chat").hidden=!open;$("chatBtn").setAttribute("aria-expanded",String(open));
+  if(open){if(!greeted){greeted=true;addMsg("bot","Olá, herói! Sou o seu Mentor financeiro. Posso analisar o seu mês, sugerir quanto guardar e apontar onde economizar. Escolha uma opção ou escreva a sua pergunta.")}$("cin").focus()}}
+function ask(text){text=text.trim();if(!text||busy)return;busy=true;addMsg("user",text);$("cin").value="";const w=addMsg("bot","Analisando...");
+  setTimeout(()=>{let r;try{r=coachReply(text)}catch(e){console.error(e);r="Tive um problema ao analisar os seus números. Tente de novo."}
+    w.textContent=r;busy=false;$("cmsgs").scrollTop=$("cmsgs").scrollHeight},450)}
+$("chatBtn").onclick=()=>openChat($("chat").hidden);
+$("cx").onclick=()=>openChat(false);
+$("cclr").onclick=()=>{chat=[];$("cmsgs").innerHTML="";greeted=false;openChat(true)};
+$("csend").onclick=()=>ask($("cin").value);
+$("cin").onkeydown=e=>{if(e.key==="Enter")ask($("cin").value)};
+$("chips").onclick=e=>{const q=e.target.dataset.q;if(q)ask(q)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden)openChat(false)});
 // ===== Edição de contas, lançamentos e cofre =====
 let edit=null;
 function catOpts(t,sel){$("ec").innerHTML=Object.keys(CATS[t]).concat("Outros").map(c=>`<option value="${c}">${ICON[c]} ${c}</option>`).join("");$("ec").value=sel}
