@@ -33,7 +33,7 @@ function view(v){["login","signup","reset","newpass"].forEach(x=>$("f-"+x).hidde
 function showAuth(){$("app").hidden=true;$("auth").hidden=false}
 async function enter(u){uid=u.id;
   try{await loadAll(u)}catch(e){console.error(e);uid=null;showAuth();authMsg("Não consegui carregar seus dados. Confira se o schema.sql foi executado no Supabase.");return}
-  chat=[];$("cmsgs").innerHTML="";greeted=false;openChat(false);
+  chat=[];$("cmsgs").innerHTML="";greeted=false;openChat(false);tab(false);
   $("auth").hidden=true;$("app").hidden=false;render()}
 const back=location.protocol.startsWith("http")?location.origin+location.pathname:undefined;
 document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>view(b.dataset.v));
@@ -70,7 +70,7 @@ function mon(b){const c=MC[b.id%3],w=36+Math.min(36,Math.round(b.v/50)*4);
 function render(){
   const L=level(S.xp);
   $("lvl").textContent="Nível "+L.l;
-  renderTx();
+  renderTx();if(!$("pan-g").hidden)renderCharts();
   $("knight").classList.toggle("elite",L.l>=5);
   [["cape",2],["gold",3],["crown",4]].forEach(([i,n])=>$(i).style.display=L.l>=n?"":"none");
   const nx=[[2,"capa"],[3,"armadura dourada"],[4,"coroa"],[5,"aura dourada"]].find(x=>x[0]>L.l);
@@ -155,7 +155,7 @@ function build(R){const ex=new Set(S.tx.map(ikey));
   pend=R.filter(r=>r.d&&r.v&&+r.d.slice(5,7)>=1&&+r.d.slice(5,7)<=12&&!/saldo/i.test(r.n)).map(r=>{const t=r.v>0?"in":"out",n=(r.n||"Sem descrição").slice(0,60),x={d:r.d,n,t,v:Math.abs(r.v)};x.c=detect(t,n);x.bill=t==="out"&&BILL.test(nz(n));x.dup=ex.has(ikey(x));x.on=!x.dup;return x});showImp()}
 function showImp(){const b=$("imp");if(!pend.length){b.innerHTML="";return}
   b.innerHTML=`<p class="xpt">${pend.length} lançamentos encontrados. Desmarque o que não quiser importar.</p><div style="max-height:320px;overflow-y:auto"><ul>${pend.map((x,i)=>`<li><label style="display:flex;gap:8px;align-items:center;flex:1"><input type="checkbox" data-i="${i}" ${x.on?"checked":""} style="flex:none;width:18px;height:18px;padding:0"><span>${ICON[x.c]||""} ${esc(x.n)}<br><span class="xpt">${esc(x.c)}, ${dm(x.d)}${x.bill?", conta":""}${x.dup?", já importado":""}</span></span></label><b class="${x.t}">${x.t==="in"?"+":"−"}${brl(x.v)}</b></li>`).join("")}</ul></div><div class="row" style="margin-top:10px"><button id="impOk">Importar ${pend.filter(x=>x.on).length} selecionados</button><button class="ghost" id="impNo">Cancelar</button></div>`}
-$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("imp").innerHTML=`<p class="xpt">Lendo o arquivo...</p>`;
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("fname").textContent=f.name;$("imp").innerHTML=`<p class="xpt">Lendo o arquivo...</p>`;
   try{const ext=f.name.toLowerCase().split(".").pop();let R,ofx=false;
     if(ext==="pdf"){if(!window.pdfjsLib)throw Error("o leitor de PDF não carregou, verifique a internet");R=await parsePDF(await f.arrayBuffer())}
     else{const t=await f.text();ofx=/<STMTTRN>/i.test(t);R=ofx?parseOFX(t):parseCSV(t)}
@@ -163,10 +163,10 @@ $("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;$("imp").inn
     build(R);if(!pend.length)$("imp").innerHTML=`<p class="empty">Não encontrei lançamentos neste arquivo. Se for PDF, ele precisa ter texto (não pode ser imagem escaneada).</p>`}
   catch(err){$("imp").innerHTML=`<p class="empty">Não consegui ler este arquivo: ${esc(err.message||"formato desconhecido")}</p>`}};
 $("imp").onchange=e=>{const i=e.target.dataset.i;if(i==null)return;pend[i].on=e.target.checked;$("impOk").textContent="Importar "+pend.filter(x=>x.on).length+" selecionados"};
-$("imp").onclick=e=>{if(e.target.id==="impNo"){pend=[];$("file").value="";showImp()}
+$("imp").onclick=e=>{if(e.target.id==="impNo"){pend=[];$("file").value="";$("fname").textContent="CSV, OFX ou PDF";showImp()}
   if(e.target.id==="impOk"){const sel=pend.filter(x=>x.on);if(!sel.length)return toast("Selecione ao menos um lançamento");let id=Date.now();
     sel.forEach(x=>{S.tx.push({id:id++,t:x.t,n:x.n,v:x.v,c:x.c,d:x.d});if(x.bill){S.bills.push({id:id++,n:x.n,v:x.v,d:x.d,paid:true});S.paidCount++}});
-    $("mo").value=sel.map(x=>x.d).sort().pop().slice(0,7);pend=[];$("file").value="";showImp();gain(Math.min(60,sel.length*2),"Importou "+sel.length+" lançamentos do extrato")}};
+    $("mo").value=sel.map(x=>x.d).sort().pop().slice(0,7);pend=[];$("file").value="";$("fname").textContent="CSV, OFX ou PDF";showImp();gain(Math.min(60,sel.length*2),"Importou "+sel.length+" lançamentos do extrato")}};
 $("bills").onclick=e=>{if(e.target.dataset.edit)return openEdit("bill",e.target.dataset.edit);const id=e.target.dataset.pay;if(!id)return;
   const b=S.bills.find(x=>x.id==id);if(!b||b.paid||fighting.has(b.id))return;
   fighting.add(b.id);const k=$("knight");k.classList.remove("hit");void k.getBoundingClientRect();k.classList.add("hit");
@@ -260,6 +260,65 @@ $("csend").onclick=()=>ask($("cin").value);
 $("cin").onkeydown=e=>{if(e.key==="Enter")ask($("cin").value)};
 $("chips").onclick=e=>{const q=e.target.dataset.q;if(q)ask(q)};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("chat").hidden)openChat(false)});
+// ===== Gráficos com o Mentor =====
+const MN=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"],MS=["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const CATCOL={"Alimentação":"#ff9f43","Combustível":"#4fa3ff","Transporte":"#43d1c0","Moradia":"#8b7dff","Saúde":"#ff6b8a","Lazer":"#f5d142","Educação":"#7bd66b","Compras":"#d48aff","Outros":"#9aa3c7"};
+const brl0=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});
+const shortN=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1).replace(".",",")+" mil":String(Math.round(n));
+function monthsBack(k,n){const a=[k];while(a.length<n)a.unshift(prevKey(a[0]));return a}
+function knightMini(m){const g=$("knight").innerHTML.replace(/ id="[^"]*"/g,"");
+  const mk=m==="good"?'<g fill="#ffcc33"><rect x="2" y="-2" width="1" height="3"/><rect x="1" y="-1" width="3" height="1"/></g>':m==="warn"?'<g fill="#4fa3ff"><rect x="2" y="-1" width="1" height="1"/><rect x="1" y="0" width="3" height="2"/></g>':"";
+  return '<svg class="kmini" viewBox="0 -2 16 17" shape-rendering="crispEdges" aria-hidden="true">'+g+mk+'</svg>'}
+const say=(t,m)=>'<div class="say-row">'+knightMini(m)+'<div class="say '+m+'" role="note" aria-label="'+esc(t)+'"><span data-t="'+esc(t)+'"></span></div></div>';
+const leg=a=>'<div class="leg">'+a.map(([c,n])=>'<span><i style="background:'+c+'"></i>'+esc(n)+'</span>').join("")+'</div>';
+const gridY=mx=>[0,.5,1].map(f=>{const y=140-f*120;return '<line class="c-grid" x1="40" x2="310" y1="'+y+'" y2="'+y+'"/><text class="c-txt" x="36" y="'+(y+3)+'" text-anchor="end">'+(f?shortN(mx*f):"0")+'</text>'}).join("");
+function typeAll(){clearInterval(typeAll.t);const els=[...document.querySelectorAll("#pan-g .say span")];
+  if(!window.matchMedia||matchMedia("(prefers-reduced-motion:reduce)").matches){els.forEach(e=>e.textContent=e.dataset.t);return}
+  let n=0;const mx=Math.max(0,...els.map(e=>e.dataset.t.length));
+  typeAll.t=setInterval(()=>{n+=2;els.forEach(e=>e.textContent=e.dataset.t.slice(0,n));if(n>=mx)clearInterval(typeAll.t)},25)}
+function renderCharts(){const mk=$("mo").value||today().slice(0,7);$("gm").value=mk;
+  const mi=+mk.slice(5)-1,ks=monthsBack(mk,6),I=ks.map(k=>msum(k,"in")),O=ks.map(k=>msum(k,"out")),i0=I[5],o0=O[5],po=O[4],mx=Math.max(1,...I,...O);
+  // 1) Entradas x Saídas
+  let s='<svg class="ch" viewBox="0 0 320 170" role="img" aria-label="Entradas e saídas dos últimos 6 meses">'+gridY(mx),t,m="neutral";
+  ks.forEach((k,j)=>{const x=44+j*45,hi=I[j]/mx*120,ho=O[j]/mx*120;s+='<rect class="c-in" x="'+x+'" y="'+(140-hi)+'" width="17" height="'+hi+'"/><rect class="c-out" x="'+(x+19)+'" y="'+(140-ho)+'" width="17" height="'+ho+'"/><text class="c-txt" x="'+(x+18)+'" y="156" text-anchor="middle">'+MS[+k.slice(5)-1]+'</text>'});
+  if(!I.some(Boolean)&&!O.some(Boolean))t="Ainda não tenho dados dos últimos meses. Registre entradas e saídas e eu desenho essa história!";
+  else if(!i0&&!o0)t="Em "+MN[mi]+" ainda não há lançamentos. Dê uma olhada nos meses anteriores no gráfico.";
+  else{m=i0>=o0?"good":"warn";t="Em "+MN[mi]+" você recebeu "+brl(i0)+" e gastou "+brl(o0)+". "+(i0>=o0?"Sobraram "+brl(i0-o0)+". Bom trabalho!":"Faltaram "+brl(o0-i0)+". Vamos ajustar!")+(po>0&&o0>0?" Seus gastos "+(o0>po?"subiram ":"caíram ")+pct(Math.abs(o0-po),po)+"% em relação a "+MN[(mi+11)%12]+".":"")}
+  $("g1").innerHTML='<h3 class="px">Entradas x Saídas</h3>'+s+'</svg>'+leg([["var(--good)","Entradas"],["#e0594f","Saídas"]])+say(t,m);
+  // 2) Categorias
+  const by={};S.tx.filter(x=>x.t==="out"&&x.d.slice(0,7)===mk).forEach(x=>by[x.c]=(by[x.c]||0)+x.v);
+  const ce=Object.entries(by).sort((a,b)=>b[1]-a[1]),h2='<h3 class="px">Para onde foi o dinheiro</h3>';
+  if(!ce.length)$("g2").innerHTML=h2+'<p class="xpt">Sem saídas neste mês.</p>'+say("Nenhum gasto em "+MN[mi]+" ainda. Registre suas saídas e eu mostro para onde o dinheiro vai.","neutral");
+  else{const C=2*Math.PI*48;let off=0,d='<svg class="ch donut" viewBox="0 0 160 160" role="img" aria-label="Gastos por categoria">';
+    ce.forEach(([c,v])=>{const len=v/o0*C;d+='<circle cx="80" cy="80" r="48" fill="none" stroke="'+(CATCOL[c]||"#9aa3c7")+'" stroke-width="26" stroke-dasharray="'+len+' '+(C-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 80 80)"/>';off+=len});
+    d+='<text class="c-txt" x="80" y="77" text-anchor="middle">Saídas</text><text class="c-ink" x="80" y="94" text-anchor="middle">'+brl0(o0)+'</text></svg>';
+    const [c0,v0]=ce[0],p0=pct(v0,o0);
+    $("g2").innerHTML=h2+'<div class="donutrow">'+d+leg(ce.map(([c,v])=>[CATCOL[c]||"#9aa3c7",c+" "+pct(v,o0)+"%"]))+'</div>'+say("Em "+MN[mi]+" a maior fatia foi "+c0+": "+brl(v0)+" ("+p0+"% das saídas). "+(TIPS[c0]||""),(c0!=="Moradia"&&p0>=40)||(!NEED.includes(c0)&&p0>=30)?"warn":"neutral")}
+  // 3) Gasto acumulado no mês
+  const n=new Date(+mk.slice(0,4),+mk.slice(5),0).getDate(),cur=mk===today().slice(0,7),dT=cur?+today().slice(8):n,dl=Array(n+1).fill(0);
+  S.tx.filter(x=>x.t==="out"&&x.d.slice(0,7)===mk).forEach(x=>dl[+x.d.slice(8)]+=x.v);
+  let cum=0;const pts=[],X=d=>40+(d-1)/(n-1)*270;for(let d=1;d<=dT;d++){cum+=dl[d];pts.push([X(d),cum])}
+  const my=Math.max(1,cum,i0),Y=v=>140-v/my*120;
+  let s3='<svg class="ch" viewBox="0 0 320 170" role="img" aria-label="Gasto acumulado ao longo do mês">'+gridY(my);
+  [1,8,15,22,n].forEach(d=>s3+='<text class="c-txt" x="'+X(d)+'" y="156" text-anchor="middle">'+d+'</text>');
+  if(i0>0)s3+='<line class="c-ref" x1="40" x2="310" y1="'+Y(i0)+'" y2="'+Y(i0)+'"/><text class="c-txt" x="310" y="'+(Y(i0)-4)+'" text-anchor="end">Renda</text>';
+  s3+='<polyline class="c-linep" points="'+pts.map(p=>p[0].toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")+'"/><circle class="c-acc" cx="'+pts[pts.length-1][0]+'" cy="'+Y(cum)+'" r="3.5"/></svg>';
+  let t3,m3="neutral";
+  if(!cum)t3="Nenhum gasto registrado em "+MN[mi]+". Quando você lançar saídas, eu acompanho o ritmo do mês.";
+  else if(cur){const pr=cum/dT*n;t3="Até o dia "+dT+" você gastou "+brl(cum)+(i0?" ("+pct(cum,i0)+"% da renda)":"")+". No ritmo atual, o mês fecha em cerca de "+brl(pr)+(i0?(pr>i0?". Cuidado: isso passa da sua renda!":". Está dentro da renda, continue assim!"):".");m3=i0?(pr>i0?"warn":"good"):"neutral"}
+  else{let hd=1;for(let d=1;d<=n;d++)if(dl[d]>dl[hd])hd=d;t3="Em "+MN[mi]+" você gastou "+brl(cum)+(i0?" ("+pct(cum,i0)+"% da renda)":"")+". O dia mais pesado foi o "+hd+", com "+brl(dl[hd])+".";m3=i0?(cum>i0?"warn":"good"):"neutral"}
+  $("g3").innerHTML='<h3 class="px">Ritmo dos gastos no mês</h3>'+s3+leg([["var(--accent)","Gasto acumulado"],["var(--good)","Renda do mês"]])+say(t3,m3);
+  // 4) Contas do mês
+  const B=S.bills.filter(b=>(b.d||today()).slice(0,7)===mk),pv=B.filter(b=>b.paid),op=B.filter(b=>!b.paid),ov=op.filter(b=>(b.d||today())<today()),sm=a=>a.reduce((s,b)=>s+b.v,0);
+  const vP=sm(pv),vV=sm(ov),vA=sm(op)-vV,tot=Math.max(1,vP+vV+vA),h4='<h3 class="px">Missões: contas do mês</h3>';
+  if(!B.length)$("g4").innerHTML=h4+'<p class="xpt">Nenhuma conta neste mês.</p>'+say("Nenhuma conta cadastrada para "+MN[mi]+". Cadastre suas missões e eu acompanho os monstros por você!","neutral");
+  else{let x=20;const seg=(v,c)=>{const w=v/tot*280,r='<rect class="'+c+'" x="'+x+'" y="20" width="'+w+'" height="28"/>';x+=w;return r};
+    const sv='<svg class="ch" viewBox="0 0 320 70" role="img" aria-label="Contas pagas e pendentes"><rect class="c-grid" fill="none" x="20" y="20" width="280" height="28"/>'+seg(vP,"c-in")+seg(vA,"c-acc")+seg(vV,"c-out")+'</svg>';
+    $("g4").innerHTML=h4+sv+leg([["var(--good)","Pagas "+brl(vP)],["var(--accent)","A pagar "+brl(vA)],["#e0594f","Vencidas "+brl(vV)]])+say("Em "+MN[mi]+" você tem "+B.length+" conta(s): "+pv.length+" paga(s) ("+brl(vP)+") e "+op.length+" pendente(s) ("+brl(sm(op))+")."+(ov.length?" Atenção: "+ov.length+" vencida(s)! Derrote esses monstros primeiro.":op.length?" Falta pouco para a missão cumprida!":" Missão cumprida: todas as contas pagas!"),ov.length?"warn":op.length?"neutral":"good")}
+  typeAll()}
+function tab(g){$("pan-a").hidden=g;$("pan-g").hidden=!g;$("tab-a").setAttribute("aria-selected",String(!g));$("tab-g").setAttribute("aria-selected",String(g));if(g)renderCharts();window.scrollTo(0,0)}
+$("tab-a").onclick=()=>tab(false);$("tab-g").onclick=()=>tab(true);
+$("gm").onchange=()=>{if($("gm").value){$("mo").value=$("gm").value;render()}};
 // ===== Edição de contas, lançamentos e cofre =====
 let edit=null;
 function catOpts(t,sel){$("ec").innerHTML=Object.keys(CATS[t]).concat("Outros").map(c=>`<option value="${c}">${ICON[c]} ${c}</option>`).join("");$("ec").value=sel}
