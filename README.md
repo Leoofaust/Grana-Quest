@@ -135,28 +135,6 @@ Grana-Quest/
 ├── vendor/             # bibliotecas locais (supabase-js e pdf.js)
 └── docs/screenshots/   # imagens deste README
 ```
-
-## 🚀 Como rodar
-
-### 1. Banco de dados
-No painel do Supabase, abra **SQL Editor**, cole o conteúdo do `schema.sql` e clique em **Run**. Isso cria as tabelas `profiles`, `bills` e `transactions` com segurança por usuário.
-
-### 2. Chave pública
-Em **Project Settings > API Keys**, copie a chave **publishable** (ou **anon public**) e cole no `config.js`:
-
-```js
-window.SUPABASE_URL = "https://SEU-PROJETO.supabase.co";
-window.SUPABASE_ANON_KEY = "sb_publishable_...";
-```
-
-> Use **somente** a chave pública. Nunca coloque a `secret` ou a `service_role` no código.
-
-### 3. Autenticação
-Em **Authentication > URL Configuration**, informe o endereço onde o app vai rodar em *Site URL* e *Redirect URLs* (por exemplo, `https://SEU-USUARIO.github.io/Grana-Quest/**`). Em produção, deixe a confirmação de e-mail ligada.
-
-### 4. Executar
-Sirva a pasta por HTTP, por exemplo com `npx serve .` ou com a extensão Live Server do VS Code, ou publique no **GitHub Pages** (*Settings > Pages > Deploy from a branch > `main` / root*).
-
 ## 🔒 Segurança
 
 - Cada usuário só lê e altera as próprias linhas (**Row Level Security**), e visitantes sem login não têm acesso às tabelas.
