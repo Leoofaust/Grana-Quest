@@ -14,7 +14,7 @@
 1. **Table Editor:** as 3 tabelas devem mostrar RLS ativado (sem o aviso "RLS disabled").
 2. **Authentication > Providers > Email:** deixe *Confirm email* ligado em produção.
 3. **Authentication > Sign In / Providers:** aumente o tamanho mínimo da senha para 8 ou mais.
-4. **Authentication > URL Configuration:** Site URL e Redirect URLs só com o seu endereço (`https://leoofaust.github.io/Grana-Quest/**`).
+4. **Authentication > URL Configuration:** Site URL e Redirect URLs só com o seu endereço 
 5. Opcional: ative CAPTCHA em Authentication > Attack Protection para evitar cadastros em massa.
 6. Teste: com duas contas, confira que uma não vê os dados da outra.
 
