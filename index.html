@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://exhjenpianzmmzhkfonp.supabase.co; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#f4f5fb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0d20" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Grana Quest">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Grana Quest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="auth" class="auth">
+  <aside class="aside">
+    <div class="scene">
+      <svg viewBox="0 0 48 40" shape-rendering="crispEdges" role="img" aria-label="Um cavaleiro arranca uma espada do chão, a ergue e um raio a atinge">
+        <rect width="48" height="40" fill="#1a1840"/>
+        <rect y="20" width="48" height="12" fill="#2d2760"/>
+        <g fill="#3d3875"><rect x="3" y="3" width="14" height="3"/><rect x="7" y="2" width="7" height="1"/><rect x="27" y="6" width="17" height="3"/><rect x="31" y="5" width="8" height="1"/></g>
+        <g fill="#8d89c9"><rect x="6" y="12" width="1" height="1"/><rect x="41" y="14" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/></g>
+        <g class="bolt" fill="#fff6c2"><rect x="31" y="0" width="2" height="1"/><rect x="30" y="1" width="2" height="1"/><rect x="29" y="2" width="4" height="1"/><rect x="30" y="3" width="2" height="1"/><rect x="29" y="4" width="2" height="1"/></g>
+        <g class="sw" transform="translate(28.7 15.7) rotate(360)">
+          <rect x="0" y="-11" width="1" height="10" fill="#e8ecff"/>
+          <rect x="-2" y="-1" width="5" height="1" fill="#ffcc33"/>
+          <rect x="0" y="0" width="1" height="2" fill="#5a3b2a"/>
+          <rect x="-1" y="2" width="3" height="1" fill="#ffcc33"/>
+        </g>
+        <rect y="32" width="48" height="8" fill="#2c2352"/><rect y="32" width="48" height="1" fill="#2e8f68"/>
+        <g fill="#3d3478"><rect x="5" y="35" width="3" height="1"/><rect x="18" y="37" width="4" height="1"/><rect x="38" y="35" width="3" height="1"/></g>
+        <g class="dust" fill="#b9b6e0"><rect x="30" y="31" width="2" height="1"/><rect x="35" y="30" width="2" height="1"/><rect x="33" y="30" width="1" height="1"/></g>
+        <g class="kn" transform="translate(24 32)"><g class="bob">
+          <rect x="-4" y="-9" width="2" height="6" fill="#e0443e"/>
+          <rect x="-6" y="-11" width="3" height="5" fill="#ffcc33"/><rect x="-5" y="-9" width="1" height="2" fill="#e0443e"/>
+          <rect x="-3" y="-6" width="3" height="4" fill="#6b7399"/><rect x="0" y="-6" width="3" height="4" fill="#6b7399"/>
+          <rect x="-3" y="-2" width="3" height="2" fill="#5a3b2a"/><rect x="0" y="-2" width="4" height="2" fill="#5a3b2a"/>
+          <rect x="-3" y="-11" width="6" height="5" fill="#5b4bdb"/><rect x="-3" y="-8" width="6" height="1" fill="#ffcc33"/>
+          <rect x="-3" y="-15" width="6" height="4" fill="#9aa3c7"/><rect x="0" y="-13" width="3" height="1" fill="#1d1b3a"/>
+          <rect x="-1" y="-17" width="2" height="2" fill="#e0443e"/><rect x="1" y="-16" width="1" height="1" fill="#e0443e"/>
+          <g transform="translate(3 -10)"><g class="arm" transform="rotate(-75)"><rect x="0" y="-1" width="6" height="2" fill="#9aa3c7"/><rect x="5" y="-1" width="2" height="2" fill="#ffcc33"/></g></g>
+        </g></g>
+        <g fill="#ffe066"><rect class="sp" x="25" y="6" width="1" height="1"/><rect class="sp" style="animation-delay:-.4s" x="32" y="8" width="1" height="1"/><rect class="sp" style="animation-delay:-.8s" x="26" y="11" width="1" height="1"/><rect class="sp" style="animation-delay:-1.2s" x="31" y="13" width="1" height="1"/></g>
+        <rect class="flash" width="48" height="40" fill="#fff"/>
+      </svg>
+    </div>
+    <h2 class="px">Grana Quest</h2>
+    <p>Guarde moedas, derrote contas e suba de nível. Suas finanças viram uma aventura.</p>
+  </aside>
+  <div class="panel"><div class="box">
+    <form id="f-login">
+      <h1 class="px">Entrar</h1>
+      <label for="le">E-mail</label><input id="le" type="email" autocomplete="email" required>
+      <label for="lp">Senha</label><input id="lp" type="password" autocomplete="current-password" required>
+      <button class="full">Entrar</button>
+      <p><button type="button" class="lnk" data-v="reset">Esqueci minha senha</button></p>
+      <p>Ainda não tem conta? <button type="button" class="lnk" data-v="signup">Criar conta</button></p>
+    </form>
+    <form id="f-signup" hidden>
+      <h1 class="px">Criar conta</h1>
+      <label for="sn2">Nome do herói</label><input id="sn2" autocomplete="name" required>
+      <label for="se">E-mail</label><input id="se" type="email" autocomplete="email" required>
+      <label for="sp">Senha (mínimo 6 caracteres)</label><input id="sp" type="password" minlength="6" autocomplete="new-password" required>
+      <label for="sp2">Repita a senha</label><input id="sp2" type="password" minlength="6" autocomplete="new-password" required>
+      <button class="full">Criar conta</button>
+      <p>Já tem conta? <button type="button" class="lnk" data-v="login">Entrar</button></p>
+    </form>
+    <form id="f-reset" hidden>
+      <h1 class="px">Recuperar senha</h1>
+      <label for="re">E-mail da conta</label><input id="re" type="email" autocomplete="email" required>
+      <button class="full">Enviar link</button>
+      <p><button type="button" class="lnk" data-v="login">Voltar para entrar</button></p>
+    </form>
+    <form id="f-newpass" hidden>
+      <h1 class="px">Nova senha</h1>
+      <label for="np">Nova senha</label><input id="np" type="password" minlength="6" autocomplete="new-password" required>
+      <button class="full">Salvar senha</button>
+    </form>
+    <div id="amsg" class="amsg" role="alert"></div>
+  </div></div>
+</div>
+<main id="app" hidden>
+  <header class="appbar">
+    <div class="monthnav" id="monthnav" role="group" aria-label="Mês exibido">
+      <button id="mprev" class="iconbtn" type="button" aria-label="Mês anterior">‹</button>
+      <button id="mpick" class="mname" type="button" aria-label="Escolher outro mês"><span id="mname"></span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <button id="mnext" class="iconbtn" type="button" aria-label="Próximo mês">›</button>
+      <button id="mtoday" class="chip" type="button" hidden>Hoje</button>
+      <input id="mo" class="sr" type="month" aria-label="Escolher mês" tabindex="-1">
+    </div>
+    <h1 id="apptitle" class="apptitle" hidden>Meu herói</h1>
+    <button id="chatBtn" class="iconbtn" type="button" aria-label="Abrir chat com o Mentor" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></button>
+  </header>
+  <div id="sync" class="syncbar" role="status"></div>
+  <div id="instbar" class="instbar" hidden><span>Instale o Grana Quest no seu celular</span><button id="inst" type="button">Instalar</button><button id="instx" class="ghost" type="button" aria-label="Dispensar">✕</button></div>
+
+  <section id="v-home" class="view" aria-label="Início">
+    <div class="hero">
+      <p class="hello">Olá, <b id="who"></b></p>
+      <div class="who">
+        <svg id="knight" viewBox="0 -2 16 17" shape-rendering="crispEdges" role="img" aria-label="Seu herói, um cavaleiro com espada e escudo">
+        <g fill="#e0443e"><rect x="7" y="0" width="2" height="1"/><rect x="9" y="1" width="1" height="1"/></g>
+        <g fill="#9aa3c7"><rect x="6" y="1" width="3" height="1"/><rect x="5" y="2" width="6" height="3"/><rect x="4" y="5" width="1" height="4"/><rect x="11" y="5" width="1" height="3"/></g>
+        <rect x="6" y="3" width="4" height="1" fill="#1d1b3a"/>
+        <rect id="cape" x="4" y="9" width="8" height="4" fill="#e0443e"/>
+        <rect x="5" y="5" width="6" height="5" fill="#5b4bdb"/>
+        <rect x="5" y="8" width="6" height="1" fill="#ffcc33"/>
+        <g id="gold"><rect x="5" y="5" width="6" height="5" fill="#ffcc33"/><rect x="5" y="8" width="6" height="1" fill="#c98a00"/><rect x="7" y="6" width="2" height="2" fill="#e0443e"/></g>
+        <g id="crown" fill="#ffcc33"><rect x="6" y="0" width="4" height="1"/><rect x="6" y="-1" width="1" height="1"/><rect x="8" y="-1" width="1" height="1"/><rect x="9" y="-1" width="1" height="1"/></g>
+        <g fill="#6b7399"><rect x="6" y="10" width="2" height="3"/><rect x="8" y="10" width="2" height="3"/></g>
+        <g fill="#5a3b2a"><rect x="5" y="13" width="3" height="1"/><rect x="8" y="13" width="3" height="1"/></g>
+        <rect x="1" y="6" width="3" height="4" fill="#ffcc33"/><rect x="2" y="7" width="1" height="2" fill="#e0443e"/>
+        <g id="sword"><rect x="12" y="-1" width="1" height="7" fill="#e8ecff"/><rect x="11" y="6" width="3" height="1" fill="#ffcc33"/><rect x="12" y="7" width="1" height="1" fill="#5a3b2a"/></g>
+      </svg>
+        <div class="txt"><div class="pixel lvl" id="lvl"></div><div class="bar" role="progressbar" aria-label="Progresso de XP"><i id="fill"></i></div><div class="xpt" id="xpt"></div><div class="xpt" id="next"></div></div>
+      </div>
+    </div>
+    <div class="card"><div class="card-h"><h2>Resumo do mês</h2></div><div class="sum" id="sum"></div></div>
+    <div class="card"><div class="card-h"><h2>Objetivos do mês</h2></div><p class="hint">Metas feitas para você, com base nas suas finanças. Elas se renovam todo mês.</p><div id="goals"></div></div>
+    <div class="card vault"><svg viewBox="0 0 16 14" shape-rendering="crispEdges" role="img" aria-label="Baú de tesouro com suas economias">
+          <g id="lido"><rect x="2" y="0" width="12" height="4" fill="#a8702f"/><rect x="3" y="1" width="10" height="2" fill="#8a5a2b"/></g>
+          <rect x="2" y="8" width="12" height="5" fill="#8a5a2b"/><rect x="3" y="7" width="10" height="1" fill="#3b2412"/>
+          <rect x="2" y="10" width="12" height="1" fill="#c98a00"/><rect x="7" y="9" width="2" height="2" fill="#ffcc33"/>
+          <g id="lidc"><rect x="2" y="4" width="12" height="4" fill="#a8702f"/><rect x="2" y="6" width="12" height="1" fill="#c98a00"/></g>
+          <g fill="#ffcc33"><rect id="co1" x="4" y="6" width="8" height="1"/><rect id="co2" x="5" y="5" width="6" height="1"/><rect id="co3" x="6" y="4" width="4" height="1"/></g>
+          <rect id="co4" x="7" y="3" width="2" height="1" fill="#fff6c2"/>
+        </svg><div class="grow"><h2>Cofre</h2><div class="pixel coins" id="saved"></div><p class="hint" id="depm"></p></div><button id="vaultBtn" class="mini" type="button">Guardar</button></div>
+  </section>
+
+  <section id="v-tx" class="view" hidden aria-label="Extrato">
+    <div class="card">
+      <div class="card-h"><h2>Lançamentos</h2><button id="impBtn" class="mini ghost" type="button">Importar extrato</button></div>
+      <div class="fchips" id="txf" role="group" aria-label="Filtrar lançamentos"><button type="button" data-f="all" aria-pressed="true">Todos</button><button type="button" data-f="in" aria-pressed="false">Entradas</button><button type="button" data-f="out" aria-pressed="false">Saídas</button></div>
+      <ul class="list" id="tx"></ul>
+    </div>
+    <details class="card fold"><summary>Gastos por categoria</summary><div id="cats"></div></details>
+  </section>
+
+  <section id="v-bills" class="view" hidden aria-label="Contas">
+    <div class="card"><div class="card-h"><h2>Monstros do mês</h2></div><div class="arena" id="arena"></div><p class="hint" style="margin-top:12px">Pagar uma conta derrota o monstro e rende 30 XP.</p></div>
+    <div class="card"><div class="card-h"><h2>Contas</h2><button id="billBtn" class="mini" type="button">Nova conta</button></div><ul class="list" id="bills"></ul></div>
+  </section>
+
+  <section id="v-charts" class="view" hidden aria-label="Gráficos">
+    <div class="card gcard" id="g1"></div><div class="card gcard" id="g2"></div><div class="card gcard" id="g3"></div><div class="card gcard" id="g4"></div>
+  </section>
+
+  <section id="v-hero" class="view" hidden aria-label="Herói">
+    <div class="seg" role="tablist" aria-label="Seções do herói">
+      <button id="mt-p" role="tab" aria-selected="true" type="button">Personagem</button>
+      <button id="mt-b" role="tab" aria-selected="false" type="button">Baús</button>
+      <button id="mt-a" role="tab" aria-selected="false" type="button">Conquistas</button>
+      <button id="mt-d" role="tab" aria-selected="false" type="button">Diário</button>
+      <button id="mt-c" role="tab" aria-selected="false" type="button">Conta</button>
+    </div>
+    <div id="mp-p" role="tabpanel" class="card">
+      <div class="pv"><svg id="pvk" class="pvk" viewBox="0 -2 16 17" shape-rendering="crispEdges" role="img" aria-label="Pré-visualização do herói"></svg>
+        <div class="grow"><label for="hname" class="lb" style="margin-top:0">Nome do herói</label><input id="hname" maxlength="24"><p class="hint" id="pvinfo" style="margin-top:8px"></p></div></div>
+      <div id="slots"></div>
+    </div>
+    <div id="mp-b" role="tabpanel" hidden>
+      <div class="card"><h2>Baús de objetivos</h2><p class="hint" style="margin-top:6px">Crie um baú para cada sonho: um carro, uma viagem, uma reserva. Guardar neles rende mais XP do que no cofre, e completar um baú dá um bônus de 150 XP.</p>
+        <label for="cn" class="lb">Nome do objetivo</label><input id="cn" maxlength="60" placeholder="Ex.: Comprar um carro">
+        <div class="grid2"><div><label for="ct" class="lb">Meta (R$)</label><input id="ct" type="number" min="0" step="0.01" inputmode="decimal" placeholder="30000"></div><div><label for="ci" class="lb">Ícone</label><select id="ci"><option value="🚗">🚗 Carro</option><option value="🏠">🏠 Casa</option><option value="✈️">✈️ Viagem</option><option value="📱">📱 Eletrônico</option><option value="🎓">🎓 Estudos</option><option value="💍">💍 Casamento</option><option value="🛡️">🛡️ Reserva</option><option value="🎮">🎮 Games</option><option value="🏍️">🏍️ Moto</option><option value="🎁">🎁 Presente</option><option value="🎯">🎯 Outro</option></select></div></div>
+        <button id="cadd" class="block" type="button" style="margin-top:18px">Criar baú</button></div>
+      <div id="clist"></div>
+    </div>
+    <div id="mp-a" role="tabpanel" class="card" hidden><h2 style="margin-bottom:14px">Conquistas</h2><div class="ach" id="ach"></div></div>
+    <div id="mp-d" role="tabpanel" class="card" hidden><h2 style="margin-bottom:6px">Diário de aventura</h2><p class="hint">Registros do mês selecionado.</p><ul class="list" id="log"></ul></div>
+    <div id="mp-c" role="tabpanel" class="card" hidden><h2>Conta</h2><p class="hint" id="uemail" style="margin:6px 0 18px"></p><p class="hint" style="margin-bottom:18px">Seus dados ficam salvos na nuvem e só você tem acesso a eles.</p><button id="out" class="danger block" type="button">Sair da conta</button></div>
+  </section>
+
+  <button id="fab" class="fab" type="button" aria-label="Adicionar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+  <nav class="bottomnav" aria-label="Navegação principal"><button id="nv-home" type="button" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg><span>Início</span></button><button id="nv-tx" type="button" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3 6h.01M3 12h.01M3 18h.01"/></svg><span>Extrato</span></button><button id="nv-bills" type="button" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>Contas</span></button><button id="nv-charts" type="button" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Gráficos</span></button><button id="nv-hero" type="button" aria-current="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><span>Herói</span><i class="dot" id="mdot" hidden></i></button></nav>
+  <aside id="chat" class="chat" hidden aria-label="Mentor">
+    <header><b>Mentor</b><button class="ghost" id="cclr" type="button">Limpar</button><button class="ghost" id="cx" type="button" aria-label="Fechar chat">✕</button></header>
+    <div id="cmsgs" class="cmsgs" aria-live="polite"></div>
+    <div class="chips" id="chips">
+      <button class="ghost" type="button" data-q="Analise o meu mês e diga o que posso melhorar.">Analisar meu mês</button>
+      <button class="ghost" type="button" data-q="Quanto eu devo guardar por mês, com base nos meus números?">Quanto guardar?</button>
+      <button class="ghost" type="button" data-q="Onde posso economizar?">Onde economizar?</button>
+      <button class="ghost" type="button" data-q="Quais contas tenho pendentes?">Minhas contas</button>
+    </div>
+    <div class="row cin"><input id="cin" placeholder="Pergunte sobre suas finanças" maxlength="500" autocomplete="off"><button id="csend" type="button">Enviar</button></div>
+    <p class="xpt">A análise é calculada no seu navegador, sem custo e sem enviar seus dados. É uma orientação geral, não consultoria financeira.</p>
+  </aside>
+</main>
+<dialog class="sheet" id="sh-add" aria-label="O que você quer fazer?"><div class="sheet-h"><h2>O que você quer fazer?</h2><button class="iconbtn" type="button" data-close aria-label="Fechar">✕</button></div><div class="sheet-b"><div class="actions"><button type="button" data-act="out"><span class="ai" aria-hidden="true">💸</span><span><b>Registrar saída</b><small>Um gasto do dia a dia</small></span></button><button type="button" data-act="in"><span class="ai" aria-hidden="true">💰</span><span><b>Registrar entrada</b><small>Salário, extras, reembolsos</small></span></button><button type="button" data-act="bill"><span class="ai" aria-hidden="true">📄</span><span><b>Nova conta</b><small>Aluguel, boletos, assinaturas</small></span></button><button type="button" data-act="dep"><span class="ai" aria-hidden="true">🪙</span><span><b>Guardar no cofre</b><small>Separe um valor para você</small></span></button><button type="button" data-act="imp"><span class="ai" aria-hidden="true">🏦</span><span><b>Importar extrato</b><small>OFX, CSV ou PDF do banco</small></span></button></div></div></dialog>
+<dialog class="sheet" id="sh-tx" aria-label="Novo lançamento"><div class="sheet-h"><h2>Novo lançamento</h2><button class="iconbtn" type="button" data-close aria-label="Fechar">✕</button></div><div class="sheet-b"><div class="seg"><button type="button" class="tg on" data-t="out">Saída</button><button type="button" class="tg" data-t="in">Entrada</button></div><label class="lb" for="sn">Descrição</label><input id="sn" placeholder="Ex.: gasolina no posto" maxlength="80" autocomplete="off"><div class="grid2"><div><label class="lb" for="sv">Valor (R$)</label><input id="sv" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div><div><label class="lb" for="sd">Data</label><input id="sd" type="date"></div></div><label class="lb" for="sc">Categoria</label><select id="sc"></select><p class="hint" style="margin:10px 0 18px">A categoria é sugerida pela descrição e aprende com as suas correções. Cada registro vale 5 XP.</p><button id="sAdd" class="block" type="button">Registrar</button></div></dialog>
+<dialog class="sheet" id="sh-bill" aria-label="Nova conta"><div class="sheet-h"><h2>Nova conta</h2><button class="iconbtn" type="button" data-close aria-label="Fechar">✕</button></div><div class="sheet-b"><label class="lb" for="bn">Nome da conta</label><input id="bn" placeholder="Ex.: Internet" maxlength="60" autocomplete="off"><div class="grid2"><div><label class="lb" for="bv">Valor (R$)</label><input id="bv" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></div><div><label class="lb" for="bd">Vencimento</label><input id="bd" type="date"></div></div><p class="hint" style="margin:12px 0 18px">Cada conta vira um monstro. Pagá-la rende 30 XP.</p><button id="bAdd" class="block" type="button">Adicionar conta</button></div></dialog>
+<dialog class="sheet" id="sh-dep" aria-label="Guardar no cofre"><div class="sheet-h"><h2>Guardar no cofre</h2><button class="iconbtn" type="button" data-close aria-label="Fechar">✕</button></div><div class="sheet-b"><label class="lb" for="dep">Quanto você guardou? (R$)</label><input id="dep" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"><p class="hint" style="margin:12px 0 18px">Ganhe 1 XP a cada R$ 10 guardados (mínimo de 5 XP).</p><button id="depBtn" class="block" type="button">Guardar</button><button class="link block" id="cfix" type="button" style="margin-top:8px">Corrigir o saldo do cofre</button></div></dialog>
+<dialog class="sheet" id="sh-imp" aria-label="Importar extrato"><div class="sheet-h"><h2>Importar extrato</h2><button class="iconbtn" type="button" data-close aria-label="Fechar">✕</button></div><div class="sheet-b"><p class="hint" style="margin-bottom:12px">Envie o extrato em CSV, OFX ou PDF com texto. A leitura acontece no seu aparelho e você confere tudo antes de importar.</p><input id="file" class="sr" type="file" accept=".csv,.ofx,.pdf,.txt" aria-label="Arquivo do extrato"><div class="fpick"><label class="fbtn" for="file">Escolher arquivo</label><span class="hint" id="fname">CSV, OFX ou PDF</span></div><label class="hint" style="display:flex;gap:10px;align-items:center;margin-top:14px"><input id="inv" type="checkbox"> Valores positivos são gastos (fatura de cartão)</label><div id="imp"></div></div></dialog>
+<dialog class="sheet" id="dlg" aria-labelledby="dt"><form id="f-edit"><div class="sheet-h"><h2 id="dt">Editar</h2><button class="iconbtn" type="button" data-close aria-label="Fechar">✕</button></div><div class="sheet-b"><div id="et-w"><label class="lb" for="et">Tipo</label><select id="et"><option value="out">Saída</option><option value="in">Entrada</option></select></div><div id="ed-w"><label class="lb" for="ed" id="edn">Descrição</label><input id="ed" maxlength="80"></div><label class="lb" for="ev" id="evl">Valor (R$)</label><input id="ev" type="number" min="0" step="0.01" inputmode="decimal"><div id="ec-w"><label class="lb" for="ec">Categoria</label><select id="ec"></select></div><div id="ei-w" hidden><label class="lb" for="ei">Ícone</label><select id="ei"><option value="🚗">🚗 Carro</option><option value="🏠">🏠 Casa</option><option value="✈️">✈️ Viagem</option><option value="📱">📱 Eletrônico</option><option value="🎓">🎓 Estudos</option><option value="💍">💍 Casamento</option><option value="🛡️">🛡️ Reserva</option><option value="🎮">🎮 Games</option><option value="🏍️">🏍️ Moto</option><option value="🎁">🎁 Presente</option><option value="🎯">🎯 Outro</option></select></div><div id="edt-w"><label class="lb" for="edt" id="edl">Data</label><input id="edt" type="date"></div><div class="row" style="margin-top:22px"><button style="flex:1">Salvar</button><button type="button" class="ghost" id="ecancel">Cancelar</button><button type="button" class="danger" id="edel">Excluir</button></div></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="vendor/supabase.js"></script>
+<script src="vendor/pdf.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

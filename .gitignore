@@ -1,0 +1,12 @@
+# Segredos: nunca versionar
+.env
+.env.*
+*.pem
+*.key
+service_role*
+secrets*
+# Sistema e ferramentas
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
